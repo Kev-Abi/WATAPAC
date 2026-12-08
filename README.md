@@ -23,7 +23,7 @@ Arduino Uno firmware for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 
 ## What the code does
 
-- **Charging protection:** both MOSFETs are ON while the battery is below 12.6 V. They turn OFF when it is full, and turn back ON below 12.3 V (3S Li-ion assumed; change `BATTERY_FULL`, `BATTERY_RESUME` and `BATTERY_EMPTY` for another battery)
+- **Charging protection:** both MOSFETs are ON while the battery is below 12.6 V. They turn OFF when it is full, and turn back ON below 12.3 V (11.1V 3-cell Li-ion: 11.1V is the label voltage, full charge is 12.6V; change `BATTERY_FULL`, `BATTERY_RESUME` and `BATTERY_EMPTY` for another battery)
 - **LED strip:** battery-level bar (green > 60%, yellow 30–60%, red < 30%). A blinking blue pixel means water is flowing and charging. The whole strip blinks red when the battery is below 10%
 - **Serial Monitor (9600 baud):** prints every second, one sensor per row:
 

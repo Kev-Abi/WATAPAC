@@ -31,7 +31,8 @@
 // ----- SETTINGS -----
 #define NUM_LEDS      6
 
-// Battery (3 cells Li-ion, 12.6V full). Change if your battery is different.
+// Battery: 11.1V Li-ion (3 cells). 11.1V is only the label (nominal) voltage.
+//   Full charge = 12.6V (4.2V x 3), empty = about 9.9V (3.3V x 3).
 float BATTERY_FULL   = 12.6;   // stop charging here
 float BATTERY_RESUME = 12.3;   // charge again below this
 float BATTERY_EMPTY  = 9.9;    // 0% on the LED bar
