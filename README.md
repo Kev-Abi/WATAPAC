@@ -10,9 +10,9 @@ Arduino Uno firmware for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 | D8  | MOSFET module 2 TRIG/PWM | Generator 2 to battery switch |
 | D7  | WS2812B LED strip DIN | Put a 330 Ω resistor in series |
 | A0  | Voltage sensor `S` | Battery voltage (0–25 V module) |
-| A1  | Rain sensor LM393 module `AO` | Analog wetness |
+| A1  | YF-S201 flow sensor signal (yellow) | Counted with a pin-change interrupt |
 | A2  | Rain sensor LM393 module `DO` | LOW = wet (set threshold with the module's pot) |
-| A3  | YF-S201 flow sensor signal (yellow) | Counted with a pin-change interrupt |
+| A3  | Rain sensor LM393 module `AO` | Analog wetness |
 | A4  | Spare | Also I2C SDA, keep free for an LCD/OLED later |
 
 **Power and ground**

@@ -18,9 +18,9 @@
  *   D8  -> MOSFET module 2  TRIG/PWM   (Generator 2 -> battery)
  *   D7  -> WS2812B LED strip DIN       (use a 330 ohm resistor in series)
  *   A0  <- Voltage sensor   S          (battery voltage)
- *   A1  <- Rain sensor LM393 module AO (analog wetness)
+ *   A1  <- YF-S201 flow sensor signal  (yellow wire)
  *   A2  <- Rain sensor LM393 module DO (LOW = wet)
- *   A3  <- YF-S201 flow sensor signal  (yellow wire)
+ *   A3  <- Rain sensor LM393 module AO (analog wetness)
  *   A4  -- SPARE (also I2C SDA; keep free for an LCD/OLED later)
  *
  *  IMPORTANT: every module's GND must be connected to Arduino GND
@@ -38,9 +38,9 @@ const uint8_t PIN_MOSFET_GEN1 = 10;  // D10
 const uint8_t PIN_MOSFET_GEN2 = 8;   // D8
 const uint8_t PIN_LED_STRIP   = 7;   // D7
 const uint8_t PIN_BATT_VOLT   = A0;
-const uint8_t PIN_RAIN_AO     = A1;
+const uint8_t PIN_RAIN_AO     = A3;
 const uint8_t PIN_RAIN_DO     = A2;
-const uint8_t PIN_FLOW        = A3;  // read with a pin-change interrupt
+const uint8_t PIN_FLOW        = A1;  // read with a pin-change interrupt
 // A4 = spare
 
 // ---------------- SETTINGS (adjust to your build) ----------------
@@ -96,17 +96,17 @@ bool gen2On = false;
 String serialLine;
 
 // ---------------- FLOW SENSOR INTERRUPT ----------------
-// A3 = PC3 = PCINT11 (pin-change interrupt group 1).
-// Only A3 is enabled in that group, so every trigger is from the flow sensor.
+// A1 = PC1 = PCINT9 (pin-change interrupt group 1).
+// Only A1 is enabled in that group, so every trigger is from the flow sensor.
 ISR(PCINT1_vect) {
-  if (!(PINC & _BV(PC3))) {  // count falling edges only
+  if (!(PINC & _BV(PC1))) {  // count falling edges only
     flowPulseCount++;
   }
 }
 
 void setupFlowInterrupt() {
   pinMode(PIN_FLOW, INPUT_PULLUP);
-  PCMSK1 |= _BV(PCINT11);  // enable A3 in group 1
+  PCMSK1 |= _BV(PCINT9);   // enable A1 in group 1
   PCIFR  |= _BV(PCIF1);    // clear any old flag
   PCICR  |= _BV(PCIE1);    // enable group 1 interrupts
 }
