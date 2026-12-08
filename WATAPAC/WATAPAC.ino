@@ -6,7 +6,7 @@
  *    - Read the battery voltage (0-25V voltage sensor module)
  *    - Read the rain sensor (LM393 module, AO + DO)
  *    - Count water flow (YF-S201 flow sensor)
- *    - Switch the 2 MOSFET modules that connect Generator 1 / 2
+ *    - Turn ON/OFF the 2 MOSFET modules that connect Generator 1 / 2
  *      to the battery (stops charging when the battery is full)
  *    - Show battery level / charging on the WS2812B LED strip
  *    - Send all readings to the Raspberry Pi over USB serial
@@ -24,7 +24,7 @@
  *   A4  -- SPARE (also I2C SDA; keep free for an LCD/OLED later)
  *
  *  IMPORTANT: every module's GND must be connected to Arduino GND
- *  (common ground), otherwise readings and switching will be wrong.
+ *  (common ground), otherwise readings and MOSFET control will be wrong.
  *
  *  Library needed: "Adafruit NeoPixel"
  *    (Arduino IDE -> Tools -> Manage Libraries -> search "Adafruit NeoPixel")

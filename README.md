@@ -6,8 +6,8 @@ Arduino Uno firmware for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 
 | Pin | Connects to | Notes |
 |-----|-------------|-------|
-| D10 | MOSFET module 1 TRIG/PWM | Generator 1 to battery switch |
-| D8  | MOSFET module 2 TRIG/PWM | Generator 2 to battery switch |
+| D10 | MOSFET module 1 TRIG/PWM | Turns Generator 1 charging ON/OFF |
+| D8  | MOSFET module 2 TRIG/PWM | Turns Generator 2 charging ON/OFF |
 | D7  | WS2812B LED strip DIN | Put a 330 Ω resistor in series |
 | A0  | Voltage sensor `S` | Battery voltage (0–25 V module) |
 | A1  | YF-S201 flow sensor signal (yellow) | Counted with a pin-change interrupt |
