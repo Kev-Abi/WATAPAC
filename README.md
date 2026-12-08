@@ -23,27 +23,25 @@ Arduino Uno firmware for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 
 ## What the code does
 
-- **Charging protection:** both MOSFETs are ON while the battery is below 12.6 V. They turn OFF when it is full, and turn back ON below 12.3 V (3S Li-ion assumed; change `BATT_FULL_V`, `BATT_RESUME_V` and `BATT_EMPTY_V` for another battery)
+- **Charging protection:** both MOSFETs are ON while the battery is below 12.6 V. They turn OFF when it is full, and turn back ON below 12.3 V (3S Li-ion assumed; change `BATTERY_FULL`, `BATTERY_RESUME` and `BATTERY_EMPTY` for another battery)
 - **LED strip:** battery-level bar (green > 60%, yellow 30–60%, red < 30%). A blinking blue pixel means water is flowing and charging. The whole strip blinks red when the battery is below 10%
-- **Serial Monitor / Raspberry Pi (USB serial, 9600 baud):** prints every second, one sensor per row:
+- **Serial Monitor (9600 baud):** prints every second, one sensor per row:
 
   ```
   ========== WATAPAC ==========
   Battery Voltage : 12.31 V
   Battery Level   : 89 %
-  Rain Sensor     : 34 %  (RAINING)
+  Rain Sensor     : 34 %
+  Raining         : YES
   Water Flow      : 2.35 L/min
   Total Water     : 1.234 L
-  Generator 1     : ON   (AUTO)
-  Generator 2     : ON   (AUTO)
+  Generator 1     : ON
+  Generator 2     : ON
   ```
-
-  Commands it accepts (newline-terminated): `G1 ON`, `G1 OFF`, `G1 AUTO`, `G2 ON`, `G2 OFF`, `G2 AUTO`, `RESET LITERS`.
-  Overcharge protection still applies in `ON` mode.
 
 ## Setup
 
 1. Arduino IDE: Tools → Manage Libraries → install **Adafruit NeoPixel**
 2. Open `WATAPAC/WATAPAC.ino`, select **Arduino Uno**, then upload
 3. Open Serial Monitor at 9600 baud and check the readings
-4. Calibrate the voltage: compare `v` with a multimeter reading of the battery and adjust `VOLT_CAL`
+4. Calibrate the voltage: compare `v` with a multimeter reading of the battery and adjust `VOLTAGE_CAL`
