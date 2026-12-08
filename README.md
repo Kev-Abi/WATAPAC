@@ -25,10 +25,17 @@ Arduino Uno firmware for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 
 - **Charging protection:** both MOSFETs are ON while the battery is below 12.6 V. They turn OFF when it is full, and turn back ON below 12.3 V (3S Li-ion assumed; change `BATT_FULL_V`, `BATT_RESUME_V` and `BATT_EMPTY_V` for another battery)
 - **LED strip:** battery-level bar (green > 60%, yellow 30–60%, red < 30%). A blinking blue pixel means water is flowing and charging. The whole strip blinks red when the battery is below 10%
-- **Raspberry Pi link (USB serial, 9600 baud):** sends one JSON line every second:
+- **Serial Monitor / Raspberry Pi (USB serial, 9600 baud):** prints every second, one sensor per row:
 
-  ```json
-  {"v":12.31,"bat":89,"rain":34,"raining":1,"flow":2.35,"liters":1.234,"g1":1,"g2":1,"g1mode":"AUTO","g2mode":"AUTO"}
+  ```
+  ========== WATAPAC ==========
+  Battery Voltage : 12.31 V
+  Battery Level   : 89 %
+  Rain Sensor     : 34 %  (RAINING)
+  Water Flow      : 2.35 L/min
+  Total Water     : 1.234 L
+  Generator 1     : ON   (AUTO)
+  Generator 2     : ON   (AUTO)
   ```
 
   Commands it accepts (newline-terminated): `G1 ON`, `G1 OFF`, `G1 AUTO`, `G2 ON`, `G2 OFF`, `G2 AUTO`, `RESET LITERS`.

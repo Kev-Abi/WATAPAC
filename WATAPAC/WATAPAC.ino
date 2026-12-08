@@ -10,7 +10,7 @@
  *      to the battery (stops charging when the battery is full)
  *    - Show battery level / charging on the WS2812B LED strip
  *    - Send all readings to the Raspberry Pi over USB serial
- *      (one JSON line every second) and accept simple commands
+ *      (every second, one sensor per row) and accept simple commands
  *
  *  PIN MAP (only D10, D8, D7, A0-A4 are used)
  *  ------------------------------------------------------------
@@ -212,19 +212,20 @@ const char* modeName(GenMode m) {
   return m == MODE_AUTO ? "AUTO" : (m == MODE_ON ? "ON" : "OFF");
 }
 
-// One JSON line per second, easy to parse on the Pi with json.loads()
+// Readings every second, one sensor per row (easy to read in Serial Monitor)
 void sendReport() {
-  Serial.print(F("{\"v\":"));        Serial.print(batteryVolts, 2);
-  Serial.print(F(",\"bat\":"));      Serial.print(batteryPct);
-  Serial.print(F(",\"rain\":"));     Serial.print(rainPct);
-  Serial.print(F(",\"raining\":"));  Serial.print(raining ? 1 : 0);
-  Serial.print(F(",\"flow\":"));     Serial.print(flowLpm, 2);
-  Serial.print(F(",\"liters\":"));   Serial.print(totalLiters, 3);
-  Serial.print(F(",\"g1\":"));       Serial.print(gen1On ? 1 : 0);
-  Serial.print(F(",\"g2\":"));       Serial.print(gen2On ? 1 : 0);
-  Serial.print(F(",\"g1mode\":\"")); Serial.print(modeName(gen1Mode));
-  Serial.print(F("\",\"g2mode\":\"")); Serial.print(modeName(gen2Mode));
-  Serial.println(F("\"}"));
+  Serial.println(F("========== WATAPAC =========="));
+  Serial.print(F("Battery Voltage : ")); Serial.print(batteryVolts, 2); Serial.println(F(" V"));
+  Serial.print(F("Battery Level   : ")); Serial.print(batteryPct);      Serial.println(F(" %"));
+  Serial.print(F("Rain Sensor     : ")); Serial.print(rainPct);         Serial.print(F(" %  "));
+  Serial.println(raining ? F("(RAINING)") : F("(DRY)"));
+  Serial.print(F("Water Flow      : ")); Serial.print(flowLpm, 2);      Serial.println(F(" L/min"));
+  Serial.print(F("Total Water     : ")); Serial.print(totalLiters, 3);  Serial.println(F(" L"));
+  Serial.print(F("Generator 1     : ")); Serial.print(gen1On ? F("ON ") : F("OFF"));
+  Serial.print(F("  (")); Serial.print(modeName(gen1Mode)); Serial.println(F(")"));
+  Serial.print(F("Generator 2     : ")); Serial.print(gen2On ? F("ON ") : F("OFF"));
+  Serial.print(F("  (")); Serial.print(modeName(gen2Mode)); Serial.println(F(")"));
+  Serial.println();
 }
 
 // Commands (send from the Pi or Serial Monitor, end with newline):
@@ -241,14 +242,14 @@ void handleCommand(String cmd) {
     if (arg == "ON")        *target = MODE_ON;
     else if (arg == "OFF")  *target = MODE_OFF;
     else if (arg == "AUTO") *target = MODE_AUTO;
-    else { Serial.println(F("{\"error\":\"use ON, OFF or AUTO\"}")); return; }
+    else { Serial.println(F(">> Error: use ON, OFF or AUTO")); return; }
     updateCharging();
-    Serial.println(F("{\"ok\":1}"));
+    Serial.println(F(">> OK"));
   } else if (cmd == "RESET LITERS") {
     totalLiters = 0;
-    Serial.println(F("{\"ok\":1}"));
+    Serial.println(F(">> OK, total water reset"));
   } else {
-    Serial.println(F("{\"error\":\"unknown command\"}"));
+    Serial.println(F(">> Error: unknown command"));
   }
 }
 
@@ -287,7 +288,7 @@ void setup() {
   batteryPct = voltsToPercent(batteryVolts);
   chargeAllowed = batteryVolts < BATT_FULL_V;
 
-  Serial.println(F("{\"status\":\"WATAPAC ready\"}"));
+  Serial.println(F("WATAPAC ready"));
 }
 
 void loop() {
