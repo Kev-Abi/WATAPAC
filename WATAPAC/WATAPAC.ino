@@ -31,6 +31,10 @@
 
 // ----- SETTINGS -----
 #define NUM_LEDS      6
+#define LED_BRIGHTNESS 100   // 0-255
+
+// Water flow above this = "water detected" (ignores small noise like 0.13-0.27)
+float MIN_FLOW = 0.5;   // L/min
 
 // Battery: 11.1V Li-ion (3 cells). 11.1V is only the label (nominal) voltage.
 //   Full charge = 12.6V (4.2V x 3), empty = about 9.9V (3.3V x 3).
@@ -109,7 +113,7 @@ void setup() {
   PCMSK2 |= (1 << PCINT23);
 
   strip.begin();
-  strip.setBrightness(40);
+  strip.setBrightness(LED_BRIGHTNESS);
   strip.clear();
   strip.show();
 
@@ -272,11 +276,11 @@ void printReadings() {
 
 // ============================================================
 //  LED STRIP (D10)
-//  Water flowing = WHITE
-//  No water      = OFF
+//  Water flowing (above MIN_FLOW) = WHITE
+//  No water                       = OFF
 // ============================================================
 void updateLEDs() {
-  if (flowRate > 0) {
+  if (flowRate >= MIN_FLOW) {
     for (int i = 0; i < NUM_LEDS; i++) {
       strip.setPixelColor(i, strip.Color(255, 255, 255));
     }
