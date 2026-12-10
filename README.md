@@ -26,7 +26,7 @@ Arduino Uno code for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 - **Generators 1 and 2:** reads voltage (VT), current (AT) and calculates power (W) for each
 - **Flow sensor:** water flow in L/min and total liters
 - **Rain sensor:** YES/NO raining
-- **LED strip:** the whole strip lights **white** while the flow sensor detects water. When there is no water, it shows a battery-level bar (green > 60%, yellow 30–60%, red < 30%). A blinking blue LED means a generator is charging. The whole strip blinks red when the battery is below 10%
+- **LED strip:** lights **white** while the flow sensor detects water, and is **OFF** when there is no water
 - **Serial Monitor (9600 baud):** prints every second, one reading per row:
 
   ```

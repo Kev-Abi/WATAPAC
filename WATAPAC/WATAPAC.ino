@@ -83,8 +83,6 @@ float totalWater = 0;   // liters
 bool isRaining = false;
 
 unsigned long lastPrint = 0;
-unsigned long lastBlink = 0;
-bool blinkOn = false;
 
 
 // ============================================================
@@ -115,14 +113,12 @@ void setup() {
   strip.clear();
   strip.show();
 
-  readBattery();   // first reading so the LEDs start correct
-
   Serial.println("WATAPAC ready");
 }
 
 
 void loop() {
-  // ---- every 1 second: read sensors and print ----
+  // ---- every 1 second: read sensors, update LEDs, print ----
   if (millis() - lastPrint >= 1000) {
     lastPrint = millis();
 
@@ -130,14 +126,8 @@ void loop() {
     readGenerators();
     readFlow();
     readRain();
-    printReadings();
-  }
-
-  // ---- every 0.5 second: blink timer for the LEDs ----
-  if (millis() - lastBlink >= 500) {
-    lastBlink = millis();
-    blinkOn = !blinkOn;
     updateLEDs();
+    printReadings();
   }
 }
 
@@ -282,56 +272,16 @@ void printReadings() {
 
 // ============================================================
 //  LED STRIP (D10)
-//  Water detected by the flow sensor = whole strip WHITE
-//  No water:
-//  Bar = battery level: green > 60%, yellow 30-60%, red < 30%
-//  Blinking blue = generators are charging
-//  All blinking red = battery below 10%
+//  Water flowing = WHITE
+//  No water      = OFF
 // ============================================================
 void updateLEDs() {
-  strip.clear();
-
-  // water flowing: whole strip white
   if (flowRate > 0) {
     for (int i = 0; i < NUM_LEDS; i++) {
       strip.setPixelColor(i, strip.Color(255, 255, 255));
     }
-    strip.show();
-    return;
+  } else {
+    strip.clear();
   }
-
-  // battery very low: blink all red
-  if (batteryPercent < 10) {
-    if (blinkOn) {
-      for (int i = 0; i < NUM_LEDS; i++) {
-        strip.setPixelColor(i, strip.Color(255, 0, 0));
-      }
-    }
-    strip.show();
-    return;
-  }
-
-  // pick the bar color
-  uint32_t color;
-  if (batteryPercent > 60)      color = strip.Color(0, 255, 0);     // green
-  else if (batteryPercent > 30) color = strip.Color(255, 160, 0);   // yellow
-  else                          color = strip.Color(255, 0, 0);     // red
-
-  // how many LEDs to light
-  int ledsOn = (batteryPercent * NUM_LEDS + 99) / 100;
-  if (ledsOn > NUM_LEDS) ledsOn = NUM_LEDS;
-
-  for (int i = 0; i < ledsOn; i++) {
-    strip.setPixelColor(i, color);
-  }
-
-  // blue blinking LED when a generator is charging
-  bool charging = (gen1Current > 0 || gen2Current > 0);
-  if (charging && blinkOn) {
-    int blueLed = ledsOn;
-    if (blueLed >= NUM_LEDS) blueLed = NUM_LEDS - 1;
-    strip.setPixelColor(blueLed, strip.Color(0, 80, 255));
-  }
-
   strip.show();
 }
