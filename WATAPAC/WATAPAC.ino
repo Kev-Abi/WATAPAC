@@ -282,12 +282,23 @@ void printReadings() {
 
 // ============================================================
 //  LED STRIP (D10)
+//  Water detected by the flow sensor = whole strip WHITE
+//  No water:
 //  Bar = battery level: green > 60%, yellow 30-60%, red < 30%
 //  Blinking blue = generators are charging
 //  All blinking red = battery below 10%
 // ============================================================
 void updateLEDs() {
   strip.clear();
+
+  // water flowing: whole strip white
+  if (flowRate > 0) {
+    for (int i = 0; i < NUM_LEDS; i++) {
+      strip.setPixelColor(i, strip.Color(255, 255, 255));
+    }
+    strip.show();
+    return;
+  }
 
   // battery very low: blink all red
   if (batteryPercent < 10) {
