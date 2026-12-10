@@ -12,6 +12,7 @@ Arduino Uno code for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 | A3  | Voltage/Current sensor 2 `VT` | Generator 2 voltage |
 | A4  | Voltage/Current sensor 2 `AT` | Generator 2 current |
 | D7  | YF-S201 flow sensor signal (yellow) | Counted with a pin-change interrupt |
+| D8  | Rain sensor module `DO` | LOW = wet (set sensitivity with the module's blue screw) |
 | D10 | WS2812B LED strip DIN | Put a 330 Ω resistor in series |
 
 **Power and ground**
@@ -24,6 +25,7 @@ Arduino Uno code for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
 - **Battery:** reads the voltage on A0 and turns it into a % (11.1V 3-cell Li-ion: 12.6V = full, 9.9V = empty)
 - **Generators 1 and 2:** reads voltage (VT), current (AT) and calculates power (W) for each
 - **Flow sensor:** water flow in L/min and total liters
+- **Rain sensor:** YES/NO raining
 - **LED strip:** battery-level bar (green > 60%, yellow 30–60%, red < 30%). A blinking blue LED means a generator is charging. The whole strip blinks red when the battery is below 10%
 - **Serial Monitor (9600 baud):** prints every second, one reading per row:
 
@@ -44,6 +46,7 @@ Arduino Uno code for the WATAPAC prototype: `WATAPAC/WATAPAC.ino`.
   Total Power       : 8.23 W
   Water Flow        : 2.35 L/min
   Total Water       : 1.234 L
+  Raining           : YES
   ```
 
 ## Setup

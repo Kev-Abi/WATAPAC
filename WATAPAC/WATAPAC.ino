@@ -9,6 +9,7 @@
  *   A3  <- Voltage/Current sensor 2  VT  (Generator 2 voltage)
  *   A4  <- Voltage/Current sensor 2  AT  (Generator 2 current)
  *   D7  <- Flow sensor signal (yellow wire)
+ *   D8  <- Rain sensor module DO (LOW = wet)
  *   D10 -> WS2812B LED strip DIN (330 ohm resistor in series)
  *
  *  All GNDs must be connected together (common ground).
@@ -25,6 +26,7 @@
 #define GEN2_VT_PIN   A3
 #define GEN2_AT_PIN   A4
 #define FLOW_PIN      7
+#define RAIN_PIN      8
 #define LED_PIN       10
 
 // ----- SETTINGS -----
@@ -58,6 +60,7 @@ float readPinVolts(int pin);
 void readBattery();
 void readGenerators();
 void readFlow();
+void readRain();
 void printReadings();
 void updateLEDs();
 
@@ -76,6 +79,8 @@ float gen2Power   = 0;
 
 float flowRate   = 0;   // L/min
 float totalWater = 0;   // liters
+
+bool isRaining = false;
 
 unsigned long lastPrint = 0;
 unsigned long lastBlink = 0;
@@ -99,6 +104,7 @@ void setup() {
   Serial.begin(9600);
 
   pinMode(FLOW_PIN, INPUT_PULLUP);
+  pinMode(RAIN_PIN, INPUT);
 
   // turn on the pin change interrupt for D7
   PCICR  |= (1 << PCIE2);
@@ -123,6 +129,7 @@ void loop() {
     readBattery();
     readGenerators();
     readFlow();
+    readRain();
     printReadings();
   }
 
@@ -196,6 +203,21 @@ void readFlow() {
 
 
 // ============================================================
+//  RAIN SENSOR (D8)
+//  Uses the module's DO pin: LOW = wet (raining), HIGH = dry.
+//  Turn the small blue screw (potentiometer) on the module to
+//  change how wet it must be before it says "raining".
+// ============================================================
+void readRain() {
+  if (digitalRead(RAIN_PIN) == LOW) {
+    isRaining = true;
+  } else {
+    isRaining = false;
+  }
+}
+
+
+// ============================================================
 //  SERIAL MONITOR - one reading per row
 // ============================================================
 void printReadings() {
@@ -249,6 +271,10 @@ void printReadings() {
   Serial.print("Total Water       : ");
   Serial.print(totalWater, 3);
   Serial.println(" L");
+
+  Serial.print("Raining           : ");
+  if (isRaining) Serial.println("YES");
+  else           Serial.println("NO");
 
   Serial.println();
 }
